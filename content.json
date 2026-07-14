@@ -1,0 +1,354 @@
+{
+  "site": {
+    "title": "启赋科技 — 连锁餐饮业务管理专家",
+    "description": "启赋科技专注连锁餐饮行业业务管理系统，提供门店智能订货、供应链管理、AI供应链计划、门店排班，组织绩效管理，经营决策分析等核心模块，助力餐饮企业数字化升级。",
+    "companyName": "启赋科技",
+    "companyNameEn": "Chiefood  Technology",
+    "logoText": "Q"
+  },
+  "hero": {
+    "badge": "专注连锁餐饮数字化 · 众多头部连锁品牌信赖之选",
+    "titleLine1": "三大业务平台",
+    "titleLine2": "让每一家门店成为利润增长中心",
+    "titleHighlight": "利润增长中心",
+    "description": "启赋科技为连锁餐饮企业提供一站式业务管理系统，从门店运营到供应链、从组织绩效管理到经营决策，三大业务平台协同运转，助力餐饮企业降低运营成本、提高运营效率。",
+    "btnPrimaryText": "预约产品演示",
+    "btnPrimaryLink": "#contact",
+    "btnSecondaryText": "了解产品",
+    "btnSecondaryLink": "#functions"
+  },
+  "stats": [
+    {
+      "value": "30",
+      "suffix": "+",
+      "label": "服务品牌"
+    },
+    {
+      "value": "20000",
+      "suffix": "+",
+      "label": "覆盖门店"
+    },
+    {
+      "value": "99",
+      "suffix": ".9%",
+      "label": "系统可用率"
+    },
+    {
+      "value": "30",
+      "suffix": "+",
+      "label": "城市覆盖"
+    }
+  ],
+  "functions": {
+    "sectionTag": "核心业务",
+    "title": "三大业务平台",
+    "subtitle": "覆盖连锁餐饮经营全链路，从单店运营到集团管控，平台化设计、精细化运营",
+    "platforms": [
+      {
+        "num": "01",
+        "title": "门店运营平台",
+        "subtitle": "Store Operations Platform",
+        "description": "智能排班、精益成本管理，门店智能预估。从总部到门店，科学决策高效执行。",
+        "color": "blue",
+        "tags": [
+          "食材成本管理",
+          "智能排班",
+          "巡店管理",
+          "门店经营分析"
+        ]
+      },
+      {
+        "num": "02",
+        "title": "供应链运营平台",
+        "subtitle": "Supply Chain Operations Platform",
+        "description": "从采购到配送的全链路供应链管控，支持中央厨房、区域仓、门店三级配送体系。智能补货、损耗管控、供应商协同，让食材流转高效透明。",
+        "color": "teal",
+        "tags": [
+          "采购协同",
+          "中央厨房",
+          "仓储配送",
+          "智能补货",
+          "损耗管控"
+        ]
+      },
+      {
+        "num": "03",
+        "title": "经营决策平台",
+        "subtitle": "Business Decision Platform",
+        "description": "实时经营数据驾驶舱，多维度交叉分析门店、品类、时段、会员表现。智能预警异常指标，AI 辅助经营决策，让每一笔投入都有数据支撑。",
+        "color": "amber",
+        "tags": [
+          "实时报表",
+          "BI 驾驶舱",
+          "成本分析",
+          "智能预警",
+          "AI 决策辅助"
+        ]
+      }
+    ]
+  },
+  "highlights": {
+    "sectionTag": "产品特性",
+    "title": "为连锁餐饮而生",
+    "subtitle": "深耕餐饮行业十余年，每一个功能都源自真实业务场景",
+    "items": [
+      {
+        "title": "极速部署",
+        "desc": "SaaS 云端架构，门店开通即用，新店上线最快 1 小时完成系统配置。"
+      },
+      {
+        "title": "数据安全",
+        "desc": "金融级加密传输，多地容灾备份，通过等保三级认证，数据安全无忧。"
+      },
+      {
+        "title": "灵活配置",
+        "desc": "多业态适配，正餐、快餐、茶饮、烘焙均可灵活配置，满足不同经营模式。"
+      },
+      {
+        "title": "多端协同",
+        "desc": "PC 管理端、门店 POS 端、移动巡店端、老板看板端，多端数据实时同步。"
+      },
+      {
+        "title": "开放生态",
+        "desc": "对接美团、饿了么、抖音生活服务、微信小程序等主流平台，订单统一管理。"
+      },
+      {
+        "title": "持续迭代",
+        "desc": "月度产品更新，紧跟行业趋势，餐饮新玩法第一时间落地到系统功能中。"
+      }
+    ]
+  },
+  "whyUs": {
+    "sectionTag": "核心优势",
+    "title": "为什么选择启赋",
+    "subtitle": "不只是软件供应商，更是您数字化转型的长期合作伙伴",
+    "items": [
+      {
+        "title": "深耕餐饮行业",
+        "desc": "十余年餐饮 ERP 实战经验，团队核心成员来自头部餐饮品牌，真正懂业务、懂痛点。"
+      },
+      {
+        "title": "实施保障",
+        "desc": "专属项目经理全程跟进，标准化实施流程，从数据迁移到员工培训，确保系统平稳上线。"
+      },
+      {
+        "title": "7×24 服务支持",
+        "desc": "全天候技术支持团队，餐饮行业不打烊，我们的服务也不打烊。平均响应时间 15 分钟。"
+      },
+      {
+        "title": "陪伴式成长",
+        "desc": "从单店到百家连锁，系统随业务一同成长。不限门店数量的弹性架构，规模化无额外成本压力。"
+      }
+    ]
+  },
+  "cases": {
+    "sectionTag": "客户案例",
+    "title": "他们都在用启赋",
+    "subtitle": "从区域品牌到全国连锁，真实案例见证数字化带来的增长",
+    "items": [
+      {
+        "badge": "中式快餐",
+        "logoType": "image",
+        "logoImage": "/uploads/1784036120682.png",
+        "title": "乡村基 · 川味现炒",
+        "scene": "全国 1000+ 直营门店 · 川味现炒中式快餐",
+        "description": "依托启赋供应链运营平台，乡村基打通从供应商采购到千家门店配送的全链路。智能补货算法精准预测各地区门店用量，食材采购成本显著优化，冷链配送准时率提升至行业标杆。",
+        "coverClass": "case-1",
+        "metrics": [
+          {
+            "val": "↓7.3%",
+            "className": "down",
+            "label": "食材采购成本"
+          },
+          {
+            "val": "↑58%",
+            "className": "up",
+            "label": "配送准时率"
+          },
+          {
+            "val": "99.1%",
+            "className": "up",
+            "label": "库存准确率"
+          }
+        ]
+      },
+      {
+        "badge": "中式快餐",
+        "logoType": "image",
+        "logoText": "大米先生",
+        "title": "大米先生",
+        "scene": "全国 600+ 门店 · 现炒快餐品类领先品牌",
+        "description": "依托启赋供应链运营平台，重构从中央厨房到门店的三级配送体系。智能补货算法精准预测各门店用量，食材损耗率大幅下降，配送准时率达到行业领先水平。",
+        "coverClass": "case-2",
+        "metrics": [
+          {
+            "val": "↓6.5%",
+            "className": "down",
+            "label": "食材损耗率"
+          },
+          {
+            "val": "↑72%",
+            "className": "up",
+            "label": "配送准时率"
+          },
+          {
+            "val": "99.3%",
+            "className": "up",
+            "label": "库存准确率"
+          }
+        ],
+        "logoImage": "/uploads/1784036160700.png"
+      },
+      {
+        "badge": "中餐正餐",
+        "logoType": "image",
+        "logoText": "小菜园",
+        "title": "安徽小菜园",
+        "scene": "全国 500+ 直营门店 · 社区餐饮标杆品牌",
+        "description": "借助启赋门店运营平台的会员营销能力，构建社区私域会员体系，储值卡券与精准营销结合，消费者复购频次和客单价双提升，老客带新客占比持续走高。",
+        "coverClass": "case-3",
+        "metrics": [
+          {
+            "val": "↑52%",
+            "className": "up",
+            "label": "会员复购率"
+          },
+          {
+            "val": "↑18%",
+            "className": "up",
+            "label": "平均客单价"
+          },
+          {
+            "val": "41%",
+            "className": "up",
+            "label": "老带新占比"
+          }
+        ]
+      },
+      {
+        "badge": "砂锅连锁",
+        "logoType": "text",
+        "logoText": "陶德砂锅",
+        "title": "陶德砂锅",
+        "scene": "全国 100+ 门店 · 砂锅品类头部品牌",
+        "description": "引入启赋经营决策平台后，实时经营驾驶舱让管理层一把手下沉到每家门店数据。成本结构透明化、异常指标自动预警，开店选址决策从经验主导向数据驱动转型。",
+        "coverClass": "case-4",
+        "metrics": [
+          {
+            "val": "↑28%",
+            "className": "up",
+            "label": "决策效率"
+          },
+          {
+            "val": "↓3.8%",
+            "className": "down",
+            "label": "综合成本"
+          },
+          {
+            "val": "91%",
+            "className": "up",
+            "label": "新店成功率"
+          }
+        ]
+      },
+      {
+        "badge": "米线连锁",
+        "logoType": "text",
+        "logoText": "蒙自源",
+        "title": "蒙自源过桥米线",
+        "scene": "全国 1000+ 门店 · 米线品类头部品牌",
+        "description": "启赋门店运营平台帮助蒙自源实现千家门店出品标准化管控。从汤底熬制到配菜摆盘，每个环节数字化管控，出餐效率提升的同时确保每一碗米线口味如一。",
+        "coverClass": "case-5",
+        "metrics": [
+          {
+            "val": "↑42%",
+            "className": "up",
+            "label": "出餐效率"
+          },
+          {
+            "val": "97.5%",
+            "className": "up",
+            "label": "口味一致性"
+          },
+          {
+            "val": "↓22%",
+            "className": "down",
+            "label": "顾客投诉率"
+          }
+        ]
+      },
+      {
+        "badge": "小吃连锁",
+        "logoType": "text",
+        "logoText": "肥叔锅贴",
+        "title": "肥叔锅贴",
+        "scene": "全国 300+ 门店 · 锅贴品类领军品牌",
+        "description": "借助启赋供应链运营平台，肥叔锅贴建立从面粉肉馅采购到冷链配送的全链路管控。智能补货系统让每家门店馅料新鲜度有保障，食材浪费降至行业最低。",
+        "coverClass": "case-6",
+        "metrics": [
+          {
+            "val": "↓4.2%",
+            "className": "down",
+            "label": "食材损耗率"
+          },
+          {
+            "val": "↑68%",
+            "className": "up",
+            "label": "配送时效"
+          },
+          {
+            "val": "96.8%",
+            "className": "up",
+            "label": "新鲜度达标率"
+          }
+        ]
+      },
+      {
+        "badge": "中餐连锁",
+        "logoType": "text",
+        "logoText": "吕氏",
+        "title": "吕氏疙瘩汤",
+        "scene": "全国 200+ 门店 · 鲁菜连锁标杆品牌",
+        "description": "启赋经营决策平台为吕氏疙瘩汤提供实时经营驾驶舱与 AI 辅助选址。从单店损益到区域市场分析一目了然，新店选址告别拍脑袋，用数据锁定最优商圈。",
+        "coverClass": "case-7",
+        "metrics": [
+          {
+            "val": "93%",
+            "className": "up",
+            "label": "新店成功率"
+          },
+          {
+            "val": "↑25%",
+            "className": "up",
+            "label": "单店营收"
+          },
+          {
+            "val": "↓35%",
+            "className": "down",
+            "label": "决策耗时"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "sectionTag": "联系我们",
+    "title": "开启您的餐饮数字化之旅",
+    "subtitle": "预约 30 分钟产品演示，专属顾问为您定制解决方案",
+    "phone": "400-888-0000",
+    "phoneDisplay": "400-888-0000",
+    "email": "contact@qifutech.com",
+    "emailDisplay": "contact@qifutech.com",
+    "address": "上海市浦东新区张江高科技园区博云路2号",
+    "serviceTime": "周一至周日 9:00 - 21:00",
+    "qrLabel": "微信扫码咨询",
+    "qrSub": "专属顾问 1 对 1 服务",
+    "qrTip": "扫码添加专属顾问<br>获取免费产品演示与方案报价",
+    "qrUrl": "https://www.qifutech.com/contact"
+  },
+  "footer": {
+    "brandDesc": "专注连锁餐饮行业业务管理系统，以AI赋能餐饮企业管理升级，让经营更高效、决策更智能。",
+    "copyright": "© 2026 启赋科技 Qifu Technology. All rights reserved.",
+    "icp": "沪ICP备XXXXXXXX号"
+  }
+}

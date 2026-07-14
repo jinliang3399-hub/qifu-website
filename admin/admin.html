@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>启赋科技 · 网站管理后台</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--pri:#1e40af;--pri-dark:#1e3a8a;--bg:#f1f5f9;--white:#fff;--text:#0f172a;--text2:#64748b;--border:#e2e8f0;--red:#dc2626;--green:#059669;--radius:8px}
+body{font-family:'-apple-system','BlinkMacSystemFont','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* Login */
+.login-wrap{max-width:400px;margin:120px auto;padding:40px;background:var(--white);border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:center}
+.login-wrap h1{font-size:1.5rem;color:var(--pri);margin-bottom:8px}
+.login-wrap p{color:var(--text2);font-size:.9rem;margin-bottom:28px}
+.login-wrap input{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);font-size:1rem;margin-bottom:16px;outline:none;transition:border-color .2s}
+.login-wrap input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(30,64,175,.1)}
+.login-wrap button{width:100%;padding:12px;background:var(--pri);color:#fff;border:none;border-radius:var(--radius);font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.login-wrap button:hover{background:var(--pri-dark)}
+.login-error{color:var(--red);font-size:.85rem;margin-top:8px}
+
+/* Layout */
+.app{display:none;min-height:100vh}
+.app.active{display:flex}
+.sidebar{width:240px;background:var(--pri);color:#fff;padding:24px 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.sidebar-brand{padding:0 20px 24px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:16px}
+.sidebar-brand h2{font-size:1.15rem;font-weight:700}
+.sidebar-brand span{font-size:.78rem;opacity:.6}
+.sidebar-nav{flex:1;overflow-y:auto}
+.sidebar-nav a{display:block;padding:11px 20px;color:rgba(255,255,255,.7);font-size:.9rem;transition:all .2s;cursor:pointer;border-left:3px solid transparent}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:#f59e0b}
+.sidebar-nav a small{display:block;font-size:.72rem;opacity:.5;margin-top:2px}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.15)}
+.sidebar-footer button{width:100%;padding:10px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:var(--radius);font-size:.85rem;cursor:pointer;transition:background .2s}
+.sidebar-footer button:hover{background:rgba(255,255,255,.25)}
+.main{margin-left:240px;flex:1;padding:30px;overflow-y:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar h3{font-size:1.4rem;font-weight:700}
+.topbar-actions{display:flex;gap:10px}
+.btn-save{background:var(--pri);color:#fff;border:none;padding:10px 24px;border-radius:var(--radius);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-save:hover{background:var(--pri-dark);transform:translateY(-1px)}
+.btn-preview{background:var(--white);color:var(--pri);border:1px solid var(--border);padding:10px 24px;border-radius:var(--radius);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-preview:hover{border-color:var(--pri)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* Form */
+.card{background:var(--white);border-radius:12px;padding:24px;margin-bottom:20px;border:1px solid var(--border)}
+.card h4{font-size:1.05rem;margin-bottom:8px;color:var(--text)}
+.card .desc{font-size:.82rem;color:var(--text2);margin-bottom:18px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--text)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:6px;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(30,64,175,.06)}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group .hint{font-size:.75rem;color:var(--text2);margin-top:4px}
+
+/* Array items */
+.array-item{position:relative;background:var(--bg);border-radius:8px;padding:20px;margin-bottom:12px;border:1px solid var(--border)}
+.array-item .remove-btn{position:absolute;top:10px;right:14px;background:var(--red);color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-size:.85rem;cursor:pointer;line-height:28px;text-align:center}
+.array-item .remove-btn:hover{opacity:.8}
+.add-btn{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:.85rem;cursor:pointer;margin-top:8px;transition:background .2s}
+.add-btn:hover{background:var(--pri-dark)}
+.sub-array{margin-top:10px}
+.sub-item{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.sub-item input{flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:4px;font-size:.85rem}
+.sub-item .remove-btn{position:static;font-size:.75rem;width:22px;height:22px;line-height:22px}
+
+/* Image upload */
+.img-upload{border:2px dashed var(--border);border-radius:8px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s;margin-bottom:12px}
+.img-upload:hover{border-color:var(--pri)}
+.img-upload svg{width:32px;height:32px;color:var(--text2);margin-bottom:8px}
+.img-upload p{font-size:.85rem;color:var(--text2)}
+.img-preview{max-width:200px;max-height:80px;margin:10px auto;border-radius:6px}
+.upload-status{font-size:.8rem;margin-top:6px}
+.upload-status.success{color:var(--green)}
+.upload-status.error{color:var(--red)}
+
+/* Toast */
+.toast{position:fixed;top:20px;right:20px;background:var(--green);color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;z-index:9999;opacity:0;transform:translateY(-20px);transition:all .3s;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.error{background:var(--red)}
+
+/* Loading */
+.loading{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.7);z-index:9998;justify-content:center;align-items:center}
+.loading.show{display:flex}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--pri);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{width:60px;padding:16px 0}
+  .sidebar-brand{padding:0 10px 16px}
+  .sidebar-brand h2{display:none}
+  .sidebar-brand span{font-size:.6rem}
+  .sidebar-nav a{padding:11px 14px;font-size:0}
+  .sidebar-nav a::first-letter{font-size:.9rem}
+  .sidebar-nav a small{display:none}
+  .main{margin-left:60px;padding:20px}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<div id="loginPage" class="login-wrap">
+  <h1>🔐 启赋科技</h1>
+  <p>网站内容管理后台</p>
+  <input type="password" id="loginPwd" placeholder="请输入管理密码" autocomplete="off">
+  <button onclick="login()">进入后台</button>
+  <div class="login-error" id="loginError"></div>
+</div>
+
+<!-- ===== App ===== -->
+<div id="app" class="app">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>启赋 CMS</h2>
+      <span>内容管理后台</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="active" data-panel="panel-site" onclick="switchPanel('panel-site')">🌐 网站设置<small>标题、公司信息</small></a>
+      <a data-panel="panel-hero" onclick="switchPanel('panel-hero')">🚀 Hero 首屏<small>标语、按钮</small></a>
+      <a data-panel="panel-stats" onclick="switchPanel('panel-stats')">📊 数据统计<small>品牌数、门店数</small></a>
+      <a data-panel="panel-functions" onclick="switchPanel('panel-functions')">📦 业务平台<small>三大平台内容</small></a>
+      <a data-panel="panel-highlights" onclick="switchPanel('panel-highlights')">⭐ 产品特性<small>特性列表</small></a>
+      <a data-panel="panel-why" onclick="switchPanel('panel-why')">💪 核心优势<small>选我们理由</small></a>
+      <a data-panel="panel-cases" onclick="switchPanel('panel-cases')">🏆 客户案例<small>案例管理</small></a>
+      <a data-panel="panel-contact" onclick="switchPanel('panel-contact')">📞 联系方式<small>电话、地址、二维码</small></a>
+    </nav>
+    <div class="sidebar-footer">
+      <button onclick="logout()">退出登录</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div id="panel-site" class="panel active">
+      <div class="topbar"><h3>🌐 网站设置</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>基本信息</h4><div class="desc">网站标题和公司基础信息</div>
+        <div class="form-row">
+          <div class="form-group"><label>网站标题 (title)</label><input id="site_title"></div>
+          <div class="form-group"><label>公司名称</label><input id="site_companyName"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>公司英文名</label><input id="site_companyNameEn"></div>
+          <div class="form-group"><label>Logo 文字</label><input id="site_logoText"></div>
+        </div>
+        <div class="form-group"><label>SEO 描述 (description)</label><textarea id="site_description" rows="2"></textarea></div>
+      </div>
+      <div class="card"><h4>页脚信息</h4>
+        <div class="form-group"><label>品牌描述</label><textarea id="footer_brandDesc" rows="2"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>版权信息</label><input id="footer_copyright"></div>
+          <div class="form-group"><label>ICP 备案号</label><input id="footer_icp"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-hero" class="panel">
+      <div class="topbar"><h3>🚀 Hero 首屏</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>横幅标语</h4>
+        <div class="form-group"><label>徽章文字</label><input id="hero_badge"><span class="hint">例如：专注连锁餐饮数字化 · 1000+ 品牌信赖之选</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>大标题第一行</label><input id="hero_titleLine1"></div>
+          <div class="form-group"><label>大标题第二行</label><input id="hero_titleLine2"></div>
+        </div>
+        <div class="form-group"><label>高亮关键词</label><input id="hero_titleHighlight"><span class="hint">渐变文字，例如：利润中心</span></div>
+        <div class="form-group"><label>描述文字</label><textarea id="hero_description" rows="3"></textarea></div>
+      </div>
+      <div class="card"><h4>按钮设置</h4>
+        <div class="form-row">
+          <div class="form-group"><label>主按钮文字</label><input id="hero_btnPrimaryText"></div>
+          <div class="form-group"><label>主按钮链接</label><input id="hero_btnPrimaryLink"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>副按钮文字</label><input id="hero_btnSecondaryText"></div>
+          <div class="form-group"><label>副按钮链接</label><input id="hero_btnSecondaryLink"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-stats" class="panel">
+      <div class="topbar"><h3>📊 数据统计</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>统计数字</h4><div class="desc">4 项统计数字，用于首页展示</div>
+        <div id="statsList"></div>
+      </div>
+    </div>
+
+    <div id="panel-functions" class="panel">
+      <div class="topbar"><h3>📦 业务平台</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>板块标题</h4>
+        <div class="form-row">
+          <div class="form-group"><label>标签文字</label><input id="functions_sectionTag"></div>
+          <div class="form-group"><label>标题</label><input id="functions_title"></div>
+        </div>
+        <div class="form-group"><label>副标题</label><input id="functions_subtitle"></div>
+      </div>
+      <div class="card"><h4>业务平台列表</h4><div id="platformsList"></div></div>
+    </div>
+
+    <div id="panel-highlights" class="panel">
+      <div class="topbar"><h3>⭐ 产品特性</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>板块标题</h4>
+        <div class="form-row">
+          <div class="form-group"><label>标签文字</label><input id="highlights_sectionTag"></div>
+          <div class="form-group"><label>标题</label><input id="highlights_title"></div>
+        </div>
+        <div class="form-group"><label>副标题</label><input id="highlights_subtitle"></div>
+      </div>
+      <div class="card"><h4>特性列表</h4><div id="highlightsList"></div></div>
+    </div>
+
+    <div id="panel-why" class="panel">
+      <div class="topbar"><h3>💪 核心优势</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>板块标题</h4>
+        <div class="form-row">
+          <div class="form-group"><label>标签文字</label><input id="why_sectionTag"></div>
+          <div class="form-group"><label>标题</label><input id="why_title"></div>
+        </div>
+        <div class="form-group"><label>副标题</label><input id="why_subtitle"></div>
+      </div>
+      <div class="card"><h4>优势列表</h4><div id="whyList"></div></div>
+    </div>
+
+    <div id="panel-cases" class="panel">
+      <div class="topbar"><h3>🏆 客户案例</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>板块标题</h4>
+        <div class="form-row">
+          <div class="form-group"><label>标签文字</label><input id="cases_sectionTag"></div>
+          <div class="form-group"><label>标题</label><input id="cases_title"></div>
+        </div>
+        <div class="form-group"><label>副标题</label><input id="cases_subtitle"></div>
+      </div>
+      <div class="card"><h4>案例列表</h4><div id="casesList"></div></div>
+    </div>
+
+    <div id="panel-contact" class="panel">
+      <div class="topbar"><h3>📞 联系方式</h3><div class="topbar-actions"><button class="btn-preview" onclick="previewSite()">预览网站</button><button class="btn-save" onclick="saveAll()">💾 保存发布</button></div></div>
+      <div class="card"><h4>板块标题</h4>
+        <div class="form-row">
+          <div class="form-group"><label>标签文字</label><input id="contact_sectionTag"></div>
+          <div class="form-group"><label>标题</label><input id="contact_title"></div>
+        </div>
+        <div class="form-group"><label>副标题</label><input id="contact_subtitle"></div>
+      </div>
+      <div class="card"><h4>联系信息</h4>
+        <div class="form-row">
+          <div class="form-group"><label>电话 (href)</label><input id="contact_phone"><span class="hint">例如：tel:400-888-0000</span></div>
+          <div class="form-group"><label>电话 (显示)</label><input id="contact_phoneDisplay"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>邮箱 (href)</label><input id="contact_email"><span class="hint">例如：mailto:contact@qifutech.com</span></div>
+          <div class="form-group"><label>邮箱 (显示)</label><input id="contact_emailDisplay"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>公司地址</label><input id="contact_address"></div>
+          <div class="form-group"><label>服务时间</label><input id="contact_serviceTime"></div>
+        </div>
+      </div>
+      <div class="card"><h4>二维码设置</h4>
+        <div class="form-group"><label>二维码链接 (自动生成QR码)</label><input id="contact_qrUrl"></div>
+        <div class="form-row">
+          <div class="form-group"><label>二维码标签</label><input id="contact_qrLabel"></div>
+          <div class="form-group"><label>二维码副标</label><input id="contact_qrSub"></div>
+        </div>
+        <div class="form-group"><label>提示文字 (用 &lt;br&gt; 换行)</label><textarea id="contact_qrTip" rows="2"></textarea></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Loading -->
+<div id="loading" class="loading"><div class="spinner"></div></div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+let contentData = null;
+const PASS = localStorage.getItem('cms_token') || '';
+
+// ===== Auth =====
+if (PASS) {
+  verifyToken();
+}
+
+async function verifyToken() {
+  try {
+    const res = await fetch('/api/verify', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:PASS}) });
+    if (res.ok) { enterApp(); } else { localStorage.removeItem('cms_token'); }
+  } catch(e) {}
+}
+
+async function login() {
+  const pwd = document.getElementById('loginPwd').value;
+  const errEl = document.getElementById('loginError');
+  if (!pwd) { errEl.textContent = '请输入密码'; return; }
+  try {
+    const res = await fetch('/api/verify', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:pwd}) });
+    const data = await res.json();
+    if (data.valid) {
+      localStorage.setItem('cms_token', pwd);
+      enterApp();
+    } else {
+      errEl.textContent = '密码错误';
+    }
+  } catch(e) {
+    errEl.textContent = '服务器连接失败';
+  }
+}
+
+async function enterApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').classList.add('active');
+  await loadContent();
+  populateAll();
+}
+
+async function loadContent() {
+  showLoading(true);
+  try {
+    const res = await fetch('/api/content');
+    contentData = await res.json();
+  } catch(e) {
+    toast('加载内容失败', true);
+  }
+  showLoading(false);
+}
+
+// ===== Populate Forms =====
+function populateAll() {
+  // Site
+  setVal('site_title', contentData.site.title);
+  setVal('site_companyName', contentData.site.companyName);
+  setVal('site_companyNameEn', contentData.site.companyNameEn);
+  setVal('site_logoText', contentData.site.logoText);
+  setVal('site_description', contentData.site.description);
+  setVal('footer_brandDesc', contentData.footer.brandDesc);
+  setVal('footer_copyright', contentData.footer.copyright);
+  setVal('footer_icp', contentData.footer.icp);
+  // Hero
+  setVal('hero_badge', contentData.hero.badge);
+  setVal('hero_titleLine1', contentData.hero.titleLine1);
+  setVal('hero_titleLine2', contentData.hero.titleLine2);
+  setVal('hero_titleHighlight', contentData.hero.titleHighlight);
+  setVal('hero_description', contentData.hero.description);
+  setVal('hero_btnPrimaryText', contentData.hero.btnPrimaryText);
+  setVal('hero_btnPrimaryLink', contentData.hero.btnPrimaryLink);
+  setVal('hero_btnSecondaryText', contentData.hero.btnSecondaryText);
+  setVal('hero_btnSecondaryLink', contentData.hero.btnSecondaryLink);
+  // Functions
+  setVal('functions_sectionTag', contentData.functions.sectionTag);
+  setVal('functions_title', contentData.functions.title);
+  setVal('functions_subtitle', contentData.functions.subtitle);
+  // Highlights
+  setVal('highlights_sectionTag', contentData.highlights.sectionTag);
+  setVal('highlights_title', contentData.highlights.title);
+  setVal('highlights_subtitle', contentData.highlights.subtitle);
+  // Why
+  setVal('why_sectionTag', contentData.whyUs.sectionTag);
+  setVal('why_title', contentData.whyUs.title);
+  setVal('why_subtitle', contentData.whyUs.subtitle);
+  // Cases
+  setVal('cases_sectionTag', contentData.cases.sectionTag);
+  setVal('cases_title', contentData.cases.title);
+  setVal('cases_subtitle', contentData.cases.subtitle);
+  // Contact
+  setVal('contact_sectionTag', contentData.contact.sectionTag);
+  setVal('contact_title', contentData.contact.title);
+  setVal('contact_subtitle', contentData.contact.subtitle);
+  setVal('contact_phone', contentData.contact.phone);
+  setVal('contact_phoneDisplay', contentData.contact.phoneDisplay);
+  setVal('contact_email', contentData.contact.email);
+  setVal('contact_emailDisplay', contentData.contact.emailDisplay);
+  setVal('contact_address', contentData.contact.address);
+  setVal('contact_serviceTime', contentData.contact.serviceTime);
+  setVal('contact_qrUrl', contentData.contact.qrUrl);
+  setVal('contact_qrLabel', contentData.contact.qrLabel);
+  setVal('contact_qrSub', contentData.contact.qrSub);
+  setVal('contact_qrTip', contentData.contact.qrTip);
+
+  // Array lists
+  renderStats();
+  renderPlatforms();
+  renderHighlights();
+  renderWhy();
+  renderCases();
+}
+
+function setVal(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.value = val || '';
+}
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+// ===== Stats =====
+function renderStats() {
+  const list = contentData.stats;
+  let html = '';
+  list.forEach((s, i) => {
+    html += `<div class="array-item">
+      <button class="remove-btn" onclick="removeStats(${i})">×</button>
+      <div class="form-row">
+        <div class="form-group"><label>数值</label><input value="${escAttr(s.value)}" onchange="contentData.stats[${i}].value=this.value"></div>
+        <div class="form-group"><label>后缀</label><input value="${escAttr(s.suffix)}" onchange="contentData.stats[${i}].suffix=this.value"></div>
+      </div>
+      <div class="form-group"><label>标签</label><input value="${escAttr(s.label)}" onchange="contentData.stats[${i}].label=this.value"></div>
+    </div>`;
+  });
+  html += '<button class="add-btn" onclick="addStats()">+ 添加统计项</button>';
+  document.getElementById('statsList').innerHTML = html;
+}
+
+function addStats() { contentData.stats.push({value:'1000',suffix:'+',label:'新指标'}); renderStats(); }
+function removeStats(i) { contentData.stats.splice(i,1); renderStats(); }
+
+// ===== Platforms =====
+function renderPlatforms() {
+  const list = contentData.functions.platforms;
+  let html = '';
+  list.forEach((p, i) => {
+    html += `<div class="array-item">
+      <button class="remove-btn" onclick="removePlatform(${i})">×</button>
+      <div class="form-row">
+        <div class="form-group"><label>序号</label><input value="${escAttr(p.num)}" onchange="contentData.functions.platforms[${i}].num=this.value"></div>
+        <div class="form-group"><label>颜色</label><select onchange="contentData.functions.platforms[${i}].color=this.value">
+          <option value="blue" ${p.color==='blue'?'selected':''}>蓝色</option>
+          <option value="teal" ${p.color==='teal'?'selected':''}>青绿</option>
+          <option value="amber" ${p.color==='amber'?'selected':''}>琥珀</option>
+        </select></div>
+      </div>
+      <div class="form-group"><label>标题</label><input value="${escAttr(p.title)}" onchange="contentData.functions.platforms[${i}].title=this.value"></div>
+      <div class="form-group"><label>英文副标题</label><input value="${escAttr(p.subtitle)}" onchange="contentData.functions.platforms[${i}].subtitle=this.value"></div>
+      <div class="form-group"><label>描述</label><textarea onchange="contentData.functions.platforms[${i}].description=this.value">${escHtml(p.description)}</textarea></div>
+      <div class="form-group"><label>功能标签</label><div class="sub-array" id="tags-${i}"></div>
+        <button class="add-btn" style="margin-top:4px" onclick="addTag(${i})">+ 添加标签</button>
+      </div>
+    </div>`;
+  });
+  html += '<button class="add-btn" onclick="addPlatform()">+ 添加平台</button>';
+  document.getElementById('platformsList').innerHTML = html;
+  // Render tags
+  list.forEach((p, i) => { renderTags(i); });
+}
+
+function renderTags(i) {
+  const tags = contentData.functions.platforms[i].tags;
+  let html = '';
+  tags.forEach((t, j) => {
+    html += `<div class="sub-item"><input value="${escAttr(t)}" onchange="contentData.functions.platforms[${i}].tags[${j}]=this.value"><button class="remove-btn" onclick="removeTag(${i},${j})">×</button></div>`;
+  });
+  document.getElementById('tags-'+i).innerHTML = html;
+}
+
+function addTag(i) { contentData.functions.platforms[i].tags.push('新功能'); renderTags(i); }
+function removeTag(i, j) { contentData.functions.platforms[i].tags.splice(j,1); renderTags(i); }
+function addPlatform() { contentData.functions.platforms.push({num:'04',title:'新平台',subtitle:'New Platform',description:'平台描述',color:'blue',tags:[]}); renderPlatforms(); }
+function removePlatform(i) { contentData.functions.platforms.splice(i,1); renderPlatforms(); }
+
+// ===== Highlights =====
+function renderHighlights() {
+  const list = contentData.highlights.items;
+  let html = '';
+  list.forEach((h, i) => {
+    html += `<div class="array-item">
+      <button class="remove-btn" onclick="removeHighlight(${i})">×</button>
+      <div class="form-row">
+        <div class="form-group"><label>标题</label><input value="${escAttr(h.title)}" onchange="contentData.highlights.items[${i}].title=this.value"></div>
+      </div>
+      <div class="form-group"><label>描述</label><textarea onchange="contentData.highlights.items[${i}].desc=this.value">${escHtml(h.desc)}</textarea></div>
+    </div>`;
+  });
+  html += '<button class="add-btn" onclick="addHighlight()">+ 添加特性</button>';
+  document.getElementById('highlightsList').innerHTML = html;
+}
+
+function addHighlight() { contentData.highlights.items.push({title:'新特性',desc:'特性描述'}); renderHighlights(); }
+function removeHighlight(i) { contentData.highlights.items.splice(i,1); renderHighlights(); }
+
+// ===== Why Us =====
+function renderWhy() {
+  const list = contentData.whyUs.items;
+  let html = '';
+  list.forEach((w, i) => {
+    html += `<div class="array-item">
+      <button class="remove-btn" onclick="removeWhy(${i})">×</button>
+      <div class="form-group"><label>标题</label><input value="${escAttr(w.title)}" onchange="contentData.whyUs.items[${i}].title=this.value"></div>
+      <div class="form-group"><label>描述</label><textarea onchange="contentData.whyUs.items[${i}].desc=this.value">${escHtml(w.desc)}</textarea></div>
+    </div>`;
+  });
+  html += '<button class="add-btn" onclick="addWhy()">+ 添加优势</button>';
+  document.getElementById('whyList').innerHTML = html;
+}
+
+function addWhy() { contentData.whyUs.items.push({title:'新优势',desc:'优势描述'}); renderWhy(); }
+function removeWhy(i) { contentData.whyUs.items.splice(i,1); renderWhy(); }
+
+// ===== Cases =====
+function renderCases() {
+  const list = contentData.cases.items;
+  let html = '';
+  list.forEach((c, i) => {
+    html += `<div class="array-item">
+      <button class="remove-btn" onclick="removeCase(${i})">×</button>
+      <div class="form-row">
+        <div class="form-group"><label>行业标签</label><input value="${escAttr(c.badge)}" onchange="contentData.cases.items[${i}].badge=this.value"></div>
+        <div class="form-group"><label>封面样式</label><select onchange="contentData.cases.items[${i}].coverClass=this.value">
+          ${['case-1','case-2','case-3','case-4','case-5','case-6','case-7'].map(cls => `<option value="${cls}" ${c.coverClass===cls?'selected':''}>${cls}</option>`).join('')}
+        </select></div>
+      </div>
+      <div class="form-group"><label>品牌标题</label><input value="${escAttr(c.title)}" onchange="contentData.cases.items[${i}].title=this.value"></div>
+      <div class="form-group"><label>规模描述</label><input value="${escAttr(c.scene)}" onchange="contentData.cases.items[${i}].scene=this.value"></div>
+      <div class="form-group"><label>案例描述</label><textarea onchange="contentData.cases.items[${i}].description=this.value">${escHtml(c.description)}</textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Logo 类型</label><select onchange="contentData.cases.items[${i}].logoType=this.value;renderCases();">
+          <option value="text" ${c.logoType==='text'?'selected':''}>文字</option>
+          <option value="image" ${c.logoType==='image'?'selected':''}>图片</option>
+        </select></div>
+        ${c.logoType==='image' ? `<div class="form-group"><label>Logo 图片路径</label><input value="${escAttr(c.logoImage||'')}" onchange="contentData.cases.items[${i}].logoImage=this.value"><br>
+          <div class="img-upload" onclick="document.getElementById('uploadCaseImg${i}').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><p>上传 Logo 图片</p></div>
+          <input type="file" id="uploadCaseImg${i}" accept="image/*" style="display:none" onchange="uploadCaseLogo(${i},this)">
+          <div id="caseUploadStatus${i}" class="upload-status"></div>
+        </div>` : `<div class="form-group"><label>Logo 文字</label><input value="${escAttr(c.logoText||'')}" onchange="contentData.cases.items[${i}].logoText=this.value"></div>`}
+      </div>
+      <div class="form-group"><label>指标 (用逗号分隔: 值,样式,标签)</label><div class="sub-array" id="caseMetrics-${i}"></div>
+        <button class="add-btn" style="margin-top:4px" onclick="addCaseMetric(${i})">+ 添加指标</button>
+      </div>
+    </div>`;
+  });
+  html += '<button class="add-btn" onclick="addCase()">+ 添加案例</button>';
+  document.getElementById('casesList').innerHTML = html;
+  // Render metrics
+  list.forEach((c, i) => { renderCaseMetrics(i); });
+}
+
+function renderCaseMetrics(i) {
+  const metrics = contentData.cases.items[i].metrics;
+  let html = '';
+  metrics.forEach((m, j) => {
+    html += `<div class="sub-item">
+      <input value="${escAttr(m.val)}" onchange="contentData.cases.items[${i}].metrics[${j}].val=this.value" placeholder="值">
+      <select onchange="contentData.cases.items[${i}].metrics[${j}].className=this.value" style="width:80px">
+        <option value="up" ${m.className==='up'?'selected':''}>绿色↑</option>
+        <option value="down" ${m.className==='down'?'selected':''}>红色↓</option>
+      </select>
+      <input value="${escAttr(m.label)}" onchange="contentData.cases.items[${i}].metrics[${j}].label=this.value" placeholder="标签">
+      <button class="remove-btn" onclick="removeCaseMetric(${i},${j})">×</button>
+    </div>`;
+  });
+  document.getElementById('caseMetrics-'+i).innerHTML = html;
+}
+
+function addCaseMetric(i) { contentData.cases.items[i].metrics.push({val:'0%',className:'up',label:'新指标'}); renderCaseMetrics(i); }
+function removeCaseMetric(i, j) { contentData.cases.items[i].metrics.splice(j,1); renderCaseMetrics(i); }
+function addCase() { contentData.cases.items.push({badge:'新品类',logoType:'text',logoText:'新品牌',title:'新品牌',scene:'规模描述',description:'案例描述',coverClass:'case-1',metrics:[]}); renderCases(); }
+function removeCase(i) { contentData.cases.items.splice(i,1); renderCases(); }
+
+async function uploadCaseLogo(i, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const statusEl = document.getElementById('caseUploadStatus'+i);
+  statusEl.textContent = '上传中...';
+  statusEl.className = 'upload-status';
+  const formData = new FormData();
+  formData.append('file', file);
+  try {
+    const res = await fetch('/api/upload', { method:'POST', body:formData });
+    const data = await res.json();
+    if (data.success) {
+      contentData.cases.items[i].logoImage = data.url;
+      statusEl.textContent = '上传成功: ' + data.url;
+      statusEl.className = 'upload-status success';
+      renderCases();
+    } else {
+      statusEl.textContent = '上传失败: ' + data.error;
+      statusEl.className = 'upload-status error';
+    }
+  } catch(e) {
+    statusEl.textContent = '上传失败';
+    statusEl.className = 'upload-status error';
+  }
+}
+
+// ===== Save & Panel =====
+function collectAll() {
+  // Site
+  contentData.site.title = getVal('site_title');
+  contentData.site.companyName = getVal('site_companyName');
+  contentData.site.companyNameEn = getVal('site_companyNameEn');
+  contentData.site.logoText = getVal('site_logoText');
+  contentData.site.description = getVal('site_description');
+  contentData.footer.brandDesc = getVal('footer_brandDesc');
+  contentData.footer.copyright = getVal('footer_copyright');
+  contentData.footer.icp = getVal('footer_icp');
+  // Hero
+  contentData.hero.badge = getVal('hero_badge');
+  contentData.hero.titleLine1 = getVal('hero_titleLine1');
+  contentData.hero.titleLine2 = getVal('hero_titleLine2');
+  contentData.hero.titleHighlight = getVal('hero_titleHighlight');
+  contentData.hero.description = getVal('hero_description');
+  contentData.hero.btnPrimaryText = getVal('hero_btnPrimaryText');
+  contentData.hero.btnPrimaryLink = getVal('hero_btnPrimaryLink');
+  contentData.hero.btnSecondaryText = getVal('hero_btnSecondaryText');
+  contentData.hero.btnSecondaryLink = getVal('hero_btnSecondaryLink');
+  // Functions
+  contentData.functions.sectionTag = getVal('functions_sectionTag');
+  contentData.functions.title = getVal('functions_title');
+  contentData.functions.subtitle = getVal('functions_subtitle');
+  // Highlights
+  contentData.highlights.sectionTag = getVal('highlights_sectionTag');
+  contentData.highlights.title = getVal('highlights_title');
+  contentData.highlights.subtitle = getVal('highlights_subtitle');
+  // Why
+  contentData.whyUs.sectionTag = getVal('why_sectionTag');
+  contentData.whyUs.title = getVal('why_title');
+  contentData.whyUs.subtitle = getVal('why_subtitle');
+  // Cases
+  contentData.cases.sectionTag = getVal('cases_sectionTag');
+  contentData.cases.title = getVal('cases_title');
+  contentData.cases.subtitle = getVal('cases_subtitle');
+  // Contact
+  contentData.contact.sectionTag = getVal('contact_sectionTag');
+  contentData.contact.title = getVal('contact_title');
+  contentData.contact.subtitle = getVal('contact_subtitle');
+  contentData.contact.phone = getVal('contact_phone');
+  contentData.contact.phoneDisplay = getVal('contact_phoneDisplay');
+  contentData.contact.email = getVal('contact_email');
+  contentData.contact.emailDisplay = getVal('contact_emailDisplay');
+  contentData.contact.address = getVal('contact_address');
+  contentData.contact.serviceTime = getVal('contact_serviceTime');
+  contentData.contact.qrUrl = getVal('contact_qrUrl');
+  contentData.contact.qrLabel = getVal('contact_qrLabel');
+  contentData.contact.qrSub = getVal('contact_qrSub');
+  contentData.contact.qrTip = getVal('contact_qrTip');
+}
+
+async function saveAll() {
+  collectAll();
+  showLoading(true);
+  try {
+    const pwd = localStorage.getItem('cms_token') || PASS;
+    const res = await fetch('/api/content', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ password: pwd, data: contentData })
+    });
+    const data = await res.json();
+    if (data.success) {
+      toast('✅ 内容已保存并发布成功！');
+    } else {
+      toast('保存失败: ' + data.error, true);
+    }
+  } catch(e) {
+    toast('网络错误，保存失败', true);
+  }
+  showLoading(false);
+}
+
+function previewSite() {
+  collectAll();
+  window.open('/', '_blank');
+}
+
+function switchPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('active');
+  const navLink = document.querySelector(`[data-panel="${id}"]`);
+  if (navLink) navLink.classList.add('active');
+}
+
+function logout() {
+  localStorage.removeItem('cms_token');
+  location.reload();
+}
+
+// ===== Utilities =====
+function toast(msg, isError) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast' + (isError ? ' error' : '');
+  setTimeout(() => { el.classList.add('show'); }, 50);
+  setTimeout(() => { el.classList.remove('show'); }, 3000);
+}
+
+function showLoading(show) {
+  document.getElementById('loading').className = 'loading' + (show ? ' show' : '');
+}
+
+function escAttr(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Listen for Enter on login
+document.getElementById('loginPwd').addEventListener('keydown', e => { if (e.key==='Enter') login(); });
+</script>
+</body>
+</html>

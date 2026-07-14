@@ -1,0 +1,6 @@
+node_modules/
+uploads/
+.workbuddy/
+dist.html
+*.log
+.DS_Store
